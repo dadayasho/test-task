@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  server-test:
+    build: .
+    networks:
+      - qwe
+
+  nginx:
+    build: Nginx/.
+    ports: 
+     - 33333:80
+    networks:
+      - qwe
+    depends_on:
+    - server-test
+    
+networks:  
+  qwe:   
+    driver: bridge
